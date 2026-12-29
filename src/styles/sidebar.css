@@ -1,0 +1,84 @@
+.sidebar {
+  position: fixed;
+  top: var(--header-height);
+  bottom: 0;
+  left: 0;
+  z-index: 1100;
+  width: var(--sidebar-width);
+  background: #fff;
+  border-right: 1px solid var(--border);
+  /* visibility keeps the closed menu out of keyboard navigation */
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition:
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+
+.sidebar.sidebar-open {
+  visibility: visible;
+  transform: none;
+}
+
+.sidebar-nav {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 2px 3px 12px 8px;
+}
+
+.sidebar-nav hr {
+  margin: 2px 13px 2px 8px;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-link {
+  min-height: 40px;
+  margin-bottom: 2.5px;
+  padding: 0 10px 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 15px;
+  color: #3c4043;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+  color: var(--icon);
+}
+
+.sidebar-link:hover {
+  background: #f8f8f8;
+}
+
+.sidebar-link.active {
+  background: #f1f1f1;
+  color: #5c5c5e;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    width: 280px;
+    max-width: 85vw;
+  }
+
+  .sidebar-link {
+    min-height: 44px;
+  }
+
+  .sidebar-overlay.overlay-visible {
+    display: block;
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: 1050;
+    background: rgba(0, 0, 0, 0.4);
+  }
+}

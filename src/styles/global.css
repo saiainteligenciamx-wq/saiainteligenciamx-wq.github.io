@@ -1,0 +1,52 @@
+:root {
+  font-family: "Rubik Variable", "Segoe UI", Arial, sans-serif;
+  color: #3c4043;
+  background: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --header-height: 56px;
+  --sidebar-width: 241px;
+  --primary: #677068;
+  --primary-dark: #535c54;
+  --background: #ffffff;
+  --text: #3c4043;
+  --text-strong: #1f2123;
+  --muted: #6b6c6f;
+  --icon: #5f6163;
+  --hover: #f1f1f1;
+  --border: #e5e4e6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
