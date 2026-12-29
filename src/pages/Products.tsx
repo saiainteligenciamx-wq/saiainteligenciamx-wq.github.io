@@ -4,6 +4,7 @@ import { FieldList, RelatedTable } from "../components/records/RecordDetail";
 import RecordWorkspace from "../components/records/RecordWorkspace";
 import type { Column, RecordField } from "../components/records/types";
 import { products, type Product } from "../data/products";
+import { money } from "../utils/format";
 
 const movementColumns: Column[] = [
   { label: "DetalleOrdenEntradaID", width: 205 },
@@ -41,9 +42,6 @@ const noteColumns: Column[] = [
   { label: "porcentajeIVA", width: 143, type: "money" },
   { label: "countfecha", width: 120 },
 ];
-
-const money = (value: number) =>
-  `$ ${value.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
 
 const summary = (product: Product) =>
   `${product.quantity} pz. | ${product.category} | ${product.artisan}`;
