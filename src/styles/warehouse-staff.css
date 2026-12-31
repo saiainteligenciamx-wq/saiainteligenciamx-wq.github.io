@@ -1,0 +1,132 @@
+.records-list:has(> .records-cards) {
+  background: #f8f9fb;
+}
+
+.records-cards {
+  padding: 8px 16px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.view-list .records-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+
+.warehouse-card {
+  position: relative;
+  min-height: 248px;
+  padding: 17px 8px 8px 17px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #dcdee0;
+  border-radius: 4px;
+  background: #fff;
+  overflow-wrap: anywhere;
+  transition: box-shadow 0.15s ease;
+}
+
+.warehouse-card:hover {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.warehouse-card.selected {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+
+/* The name is the button, and its area covers the whole card */
+.warehouse-card h2 button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.warehouse-card h2 button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+}
+
+.warehouse-card h2 button:focus-visible {
+  outline: none;
+}
+
+.warehouse-card h2 button:focus-visible::after {
+  outline: 2px solid var(--primary);
+}
+
+.warehouse-card h2 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text-strong);
+}
+
+.warehouse-key {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #77797b;
+}
+
+.warehouse-origin {
+  margin-top: 33px;
+  font-size: 21px;
+  line-height: 26px;
+  color: var(--text-strong);
+}
+
+.warehouse-manager {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 18px;
+  color: #77797b;
+}
+
+.warehouse-position {
+  margin: 26px 0 20px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-strong);
+}
+
+.warehouse-card footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+}
+
+.warehouse-card footer button {
+  position: relative;
+  height: 40px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #626466;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.warehouse-card footer button:hover {
+  background: var(--hover);
+}
+
+.warehouse-card .text-action {
+  margin-left: -8px;
+  margin-right: 8px;
+  padding: 0 8px;
+}
+
+.warehouse-card .icon-action {
+  width: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.warehouse-card .text-action + .icon-action {
+  margin-left: auto;
+}

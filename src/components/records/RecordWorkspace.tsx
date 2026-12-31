@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { useOutletContext } from "react-router-dom";
 import {
   ChevronLeft,
@@ -13,7 +13,14 @@ import {
   X,
 } from "lucide-react";
 import type { LayoutContext } from "../layout/MainLayout";
+import EditDrawer from "./EditDrawer";
 import "../../styles/records.css";
+
+export interface CardActions {
+  isSelected: boolean;
+  onOpen: () => void;
+  onEdit: () => void;
+}
 
 interface RecordWorkspaceProps<T> {
   title: string;
@@ -21,11 +28,19 @@ interface RecordWorkspaceProps<T> {
   /** Opened at first on desktop. Without it, the page starts with only the list. */
   initialId?: number;
   getTitle: (record: T) => string;
+  /** Title of the edit panel, when it differs from the detail title. */
+  getEditTitle?: (record: T) => string;
   getSearchText: (record: T) => string;
-  renderRow: (record: T) => ReactNode;
+  renderRow?: (record: T) => ReactNode;
+  /** Shows cards instead of rows. */
+  renderCard?: (record: T, actions: CardActions) => ReactNode;
   /** Buttons shown at the bottom right of each row. */
-  renderRowActions?: (record: T) => ReactNode;
+  renderRowActions?: (record: T, onEdit: () => void) => ReactNode;
   renderDetail: (record: T) => ReactNode;
+  /** Content of the panel opened by Editar. Without it, Editar does nothing. */
+  renderEditForm?: (record: T) => ReactNode;
+  /** Receives the form values when Guardar is pressed. */
+  onSave?: (record: T, data: FormData) => void;
 }
 
 type View = "split" | "list" | "detail";
@@ -37,16 +52,23 @@ export default function RecordWorkspace<T extends { id: number }>({
   records,
   initialId,
   getTitle,
+  getEditTitle = getTitle,
   getSearchText,
   renderRow,
+  renderCard,
   renderRowActions,
   renderDetail,
+  renderEditForm,
+  onSave,
 }: RecordWorkspaceProps<T>) {
   const { search } = useOutletContext<LayoutContext>();
   const [selectedId, setSelectedId] = useState<number | null>(() =>
     initialId !== undefined && isDesktop() ? initialId : null,
   );
   const [view, setView] = useState<View>("split");
+
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const editing = records.find(({ id }) => id === editingId);
 
   const term = search.trim().toLowerCase();
   const visible = records.filter((record) =>
@@ -58,6 +80,11 @@ export default function RecordWorkspace<T extends { id: number }>({
   const previous = position > 0 ? visible[position - 1] : undefined;
   const next = position >= 0 ? visible[position + 1] : undefined;
   const currentView = selected ? view : "list";
+
+  const open = (record: T) => {
+    setSelectedId(record.id);
+    setView("split");
+  };
 
   return (
     <div className={`records-workspace view-${currentView}`}>
@@ -73,9 +100,11 @@ export default function RecordWorkspace<T extends { id: number }>({
           <button className="icon-button" title="Filtros">
             <ListFilter size={18} />
           </button>
-          <button className="icon-button" title="Selección">
-            <SquareCheck size={20} />
-          </button>
+          {!renderCard && (
+            <button className="icon-button" title="Selección">
+              <SquareCheck size={20} />
+            </button>
+          )}
           {selected && (
             <button
               className="icon-button expand-button"
@@ -92,26 +121,39 @@ export default function RecordWorkspace<T extends { id: number }>({
         </div>
 
         <div className="records-list">
-          {visible.map((record) => (
-            <div
-              key={record.id}
-              className={`record-row ${record.id === selectedId ? "selected" : ""}`}
-            >
-              <button
-                className="record-open"
-                aria-current={record.id === selectedId || undefined}
-                onClick={() => {
-                  setSelectedId(record.id);
-                  setView("split");
-                }}
-              >
-                {renderRow(record)}
-              </button>
-              {renderRowActions && (
-                <div className="record-actions">{renderRowActions(record)}</div>
-              )}
+          {renderCard ? (
+            <div className="records-cards">
+              {visible.map((record) => (
+                <Fragment key={record.id}>
+                  {renderCard(record, {
+                    isSelected: record.id === selectedId,
+                    onOpen: () => open(record),
+                    onEdit: () => setEditingId(record.id),
+                  })}
+                </Fragment>
+              ))}
             </div>
-          ))}
+          ) : (
+            visible.map((record) => (
+              <div
+                key={record.id}
+                className={`record-row ${record.id === selectedId ? "selected" : ""}`}
+              >
+                <button
+                  className="record-open"
+                  aria-current={record.id === selectedId || undefined}
+                  onClick={() => open(record)}
+                >
+                  {renderRow?.(record)}
+                </button>
+                {renderRowActions && (
+                  <div className="record-actions">
+                    {renderRowActions(record, () => setEditingId(record.id))}
+                  </div>
+                )}
+              </div>
+            ))
+          )}
 
           {visible.length === 0 && (
             <p className="records-no-results">No se encontraron resultados.</p>
@@ -127,7 +169,10 @@ export default function RecordWorkspace<T extends { id: number }>({
             <button className="icon-button outlined" title="Eliminar">
               <Trash2 size={18} />
             </button>
-            <button className="primary-button">
+            <button
+              className="primary-button"
+              onClick={() => setEditingId(selected.id)}
+            >
               <SquarePen size={16} />
               Editar
             </button>
@@ -173,6 +218,16 @@ export default function RecordWorkspace<T extends { id: number }>({
             {renderDetail(selected)}
           </div>
         </aside>
+      )}
+
+      {editing && renderEditForm && (
+        <EditDrawer
+          title={getEditTitle(editing)}
+          onClose={() => setEditingId(null)}
+          onSave={(data) => onSave?.(editing, data)}
+        >
+          {renderEditForm(editing)}
+        </EditDrawer>
       )}
     </div>
   );

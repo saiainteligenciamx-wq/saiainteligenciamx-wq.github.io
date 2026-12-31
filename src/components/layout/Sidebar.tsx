@@ -35,15 +35,15 @@ export default function Sidebar({ isOpen, onClose, onNavigate }: SidebarProps) {
           <hr />
           {renderLinks(secondaryMenu)}
           <hr />
-          <a
-            className="sidebar-link"
-            href="https://www.appsheet.com"
-            target="_blank"
-            rel="noreferrer"
-          >
+
+          {/* 
+      
+         <a className="sidebar-link" href="" target="_blank" rel="noreferrer">
             <Grip size={20} />
-            <span>AppSheet</span>
+            <span></span>
           </a>
+           
+      */}
         </nav>
       </aside>
     </>

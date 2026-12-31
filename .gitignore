@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Real names of people: only on this computer, never on GitHub
+src/data/private/

@@ -353,6 +353,19 @@
   object-position: left top;
 }
 
+.detail-cover img,
+.detail-cover .thumbnail-empty {
+  width: 100%;
+}
+
+.detail-cover img {
+  display: block;
+}
+
+.detail-cover .thumbnail-empty {
+  height: 260px;
+}
+
 .detail-section h3 {
   height: 57px;
   padding: 0 15px;
@@ -424,6 +437,28 @@
   justify-content: space-between;
 }
 
+.detail-table-wrapper td.icons div {
+  display: flex;
+  gap: 24px;
+}
+
+/* About 5 rows are visible; the rest scroll under the header */
+.detail-table-wrapper {
+  max-height: 246px;
+  overflow-y: auto;
+}
+
+.detail-table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.detail-table-wrapper th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+}
+
 .detail-empty {
   height: 92px;
   display: flex;
@@ -440,6 +475,13 @@
   align-items: center;
   justify-content: flex-end;
   gap: 24px;
+}
+
+.detail-section-footer span {
+  margin-right: auto;
+  margin-left: -13px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .detail-section-footer button {

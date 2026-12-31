@@ -9,6 +9,7 @@ export interface RecordField {
 export interface Column {
   label: string;
   width: number;
-  type?: "money" | "number";
+  /** "icons": the value lists icon names, such as "location document". */
+  type?: "money" | "number" | "icons";
   hasDocument?: boolean;
 }

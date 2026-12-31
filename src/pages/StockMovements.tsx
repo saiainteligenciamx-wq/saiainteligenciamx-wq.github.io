@@ -1,5 +1,5 @@
 import { FileText, SquarePen, Trash2 } from "lucide-react";
-import ImageWithFallback from "../components/common/ImageWithFallback";
+import CulturaLogo from "../components/common/CulturaLogo";
 import { FieldList } from "../components/records/RecordDetail";
 import RecordWorkspace from "../components/records/RecordWorkspace";
 import { stockMovements } from "../data/stockMovements";
@@ -13,18 +13,7 @@ export default function StockMovements() {
       getSearchText={(movement) => `${movement.folio} ${movement.date}`}
       renderRow={(movement) => (
         <>
-          <span className="record-thumbnail record-logo">
-            <ImageWithFallback
-              src="/images/cultura.png"
-              alt=""
-              fallback={
-                <span className="record-logo-text">
-                  CULTURA
-                  <small>SECRETARÍA DE CULTURA</small>
-                </span>
-              }
-            />
-          </span>
+          <CulturaLogo />
           <span className="record-information align-top">
             <strong>{movement.folio}</strong>
             <span>{movement.date}</span>
