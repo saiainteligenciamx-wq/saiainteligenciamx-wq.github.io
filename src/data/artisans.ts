@@ -135,9 +135,24 @@ export const artisans: Artisan[] = [
       ["MA-CN-5-12-2026-466", "50", "ALMA VELIA PINTO FIERROS", "12/5/2026"],
     ],
   },
-  { id: 633, name: "MARCO ANTONIO CASTAÑEDA REYNOSO", hasPhone: false },
-  { id: 632, name: "MARIA FERNANDA SOLANO LUCERO", hasPhone: true },
-  { id: 631, name: "APOLINAR NEPOMUCENO GONZALEZ", hasPhone: true },
+  {
+    id: 633,
+    name: "MARCO ANTONIO CASTAÑEDA REYNOSO",
+    hasPhone: true,
+    photo: "/images/ppl6.png",
+  },
+  {
+    id: 632,
+    name: "MARIA FERNANDA SOLANO LUCERO",
+    hasPhone: true,
+    photo: "/images/ppl7.png",
+  },
+  {
+    id: 631,
+    name: "APOLINAR NEPOMUCENO GONZALEZ",
+    hasPhone: true,
+    photo: "/images/ppl8.png",
+  },
   {
     id: 630,
     name: "RUBEN AZAMAR VELAZQUEZ VALDEZ",
@@ -150,7 +165,12 @@ export const artisans: Artisan[] = [
     hasPhone: true,
     photo: "/images/ppl3.png",
   },
-  { id: 628, name: "NADIA KARINA BENITEZ ROSALES", hasPhone: false },
+  {
+    id: 628,
+    name: "NADIA KARINA BENITEZ ROSALES",
+    hasPhone: true,
+    photo: "/images/ppl9.png",
+  },
   {
     id: 627,
     name: "GREGORIA ANTUNEZ VILLALOBOS",
