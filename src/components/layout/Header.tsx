@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ChevronDown, Menu, RefreshCw, Search, X } from "lucide-react";
 import ImageWithFallback from "../common/ImageWithFallback";
 
@@ -28,14 +29,15 @@ export default function Header({
           <Menu size={22} />
         </button>
 
-        <ImageWithFallback
-          src="/images/logo1.png"
-          alt=""
-          className="header-logo"
-          fallback={<span className="header-logo header-logo-empty">M</span>}
-        />
-
-        <span className="header-title">POS MUSA APP</span>
+        <Link to="/" className="header-home" title="Ir al inicio">
+          <ImageWithFallback
+            src="/images/logo2.png"
+            alt=""
+            className="header-logo"
+            fallback={<span className="header-logo header-logo-empty">M</span>}
+          />
+          <span className="header-title">POS MUSA APP</span>
+        </Link>
       </div>
 
       <div className="header-search">

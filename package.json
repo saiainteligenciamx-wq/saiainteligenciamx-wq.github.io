@@ -12,6 +12,7 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@fontsource-variable/encode-sans": "^6.0.3",
     "@fontsource-variable/rubik": "^6.0.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",

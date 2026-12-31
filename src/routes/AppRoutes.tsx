@@ -1,6 +1,8 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import MainLayout from "../components/layout/MainLayout";
 
+import Home from "../pages/Home";
+import Exhibitions from "../pages/Exhibitions";
 import Products from "../pages/Products";
 import Artisans from "../pages/Artisans";
 import StockMovements from "../pages/StockMovements";
@@ -20,9 +22,10 @@ import Feedback from "../pages/Feedback";
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<Navigate to="/products" replace />} />
+      {/* Home has its own design, so it goes outside MainLayout. */}
+      <Route path="/" element={<Home />} />
 
+      <Route element={<MainLayout />}>
         <Route path="/products" element={<Products />} />
         <Route path="/artisans" element={<Artisans />} />
         <Route path="/stock-movements" element={<StockMovements />} />
@@ -36,6 +39,7 @@ export default function AppRoutes() {
         <Route path="/requisitions" element={<Requisitions />} />
         <Route path="/monthly-profit" element={<MonthlyProfit />} />
         <Route path="/monthly-report" element={<MonthlyReport />} />
+        <Route path="/exhibitions" element={<Exhibitions />} />
         <Route path="/about" element={<About />} />
         <Route path="/feedback" element={<Feedback />} />
       </Route>

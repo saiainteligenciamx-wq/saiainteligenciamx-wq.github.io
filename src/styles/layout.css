@@ -37,6 +37,11 @@
   background: rgba(255, 255, 255, 0.14);
 }
 
+.header-home {
+  display: flex;
+  align-items: center;
+}
+
 .header-logo {
   width: 34px;
   height: 34px;

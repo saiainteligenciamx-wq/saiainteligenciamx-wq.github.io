@@ -13,12 +13,15 @@ export interface Payment {
 
 // PRIVACY: this file goes to GitHub and shows debts, so the real names are in
 // private/paymentNames.json, which git ignores. Without it, "ARTESANO 1" is shown.
-const privateNames = Object.values(
-  import.meta.glob<Record<string, string>>("./private/paymentNames.json", {
-    eager: true,
-    import: "default",
-  }),
-)[0];
+// Only on this computer (npm run dev): a published build must never include it.
+const privateNames = import.meta.env.DEV
+  ? Object.values(
+      import.meta.glob<Record<string, string>>("./private/paymentNames.json", {
+        eager: true,
+        import: "default",
+      }),
+    )[0]
+  : undefined;
 
 const realName = (number: number) =>
   privateNames?.[number] ?? `ARTESANO ${number}`;

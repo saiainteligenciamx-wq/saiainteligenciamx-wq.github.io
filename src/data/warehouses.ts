@@ -42,12 +42,15 @@ const basicData: Record<string, WarehouseData> = {
   },
 };
 
-const privateData = Object.values(
-  import.meta.glob<Record<string, WarehouseData>>("./private/warehouses.json", {
-    eager: true,
-    import: "default",
-  }),
-)[0];
+// Only on this computer (npm run dev): a published build must never include it.
+const privateData = import.meta.env.DEV
+  ? Object.values(
+      import.meta.glob<Record<string, WarehouseData>>(
+        "./private/warehouses.json",
+        { eager: true, import: "default" },
+      ),
+    )[0]
+  : undefined;
 
 export const warehouses: Warehouse[] = Object.entries(
   privateData ?? basicData,

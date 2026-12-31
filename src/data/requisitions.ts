@@ -14,13 +14,16 @@ export interface Requisition extends RequisitionData {
 
 // PRIVACY: names and CFDI codes are in private/requisitions.json, which git
 // ignores. Without that file, the list is empty.
+// Only on this computer (npm run dev): a published build must never include it.
 const privateData =
-  Object.values(
-    import.meta.glob<RequisitionData[]>("./private/requisitions.json", {
-      eager: true,
-      import: "default",
-    }),
-  )[0] ?? [];
+  (import.meta.env.DEV
+    ? Object.values(
+        import.meta.glob<RequisitionData[]>("./private/requisitions.json", {
+          eager: true,
+          import: "default",
+        }),
+      )[0]
+    : undefined) ?? [];
 
 export const requisitions: Requisition[] = privateData.map((item, index) => ({
   id: index + 1,
